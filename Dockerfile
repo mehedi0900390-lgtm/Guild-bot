@@ -1,10 +1,17 @@
 FROM python:3.11-slim
 
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    VIRTUAL_ENV=/opt/venv
+ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+
 WORKDIR /app
+
+RUN python3 -m venv $VIRTUAL_ENV
 
 COPY requirements.txt .
 
-RUN pip install --upgrade pip && \
+RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir \
         aiohttp==3.9.5 \
         httpx==0.27.0 \
